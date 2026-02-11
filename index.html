@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for ammu ❤️</title>
+
+<!-- Particles -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#0a0f1f;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+#tsparticles {
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+/* Envelope */
+.envelope-wrapper {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.envelope {
+  width:250px;
+  height:150px;
+  background:#ff4e88;
+  border-radius:10px;
+  position:relative;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.envelope:hover {
+  transform:scale(1.1);
+}
+
+.flap {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff2e6d;
+  clip-path:polygon(0 0, 50% 50%, 100% 0);
+  transition:0.6s;
+}
+
+.letter {
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Hidden */
+.hidden { display:none; }
+
+/* Star Name */
+.star-name {
+  font-size:3rem;
+  margin-top:40px;
+  background: linear-gradient(90deg,#fff,#ff9ecf,#fff);
+  background-size:200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position:200%; }
+  100% { background-position:-200%; }
+}
+
+/* Timeline */
+.timeline { padding:30px 15px; }
+
+.event {
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  margin:15px;
+  border-radius:15px;
+}
+
+/* Gallery */
+.gallery {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.gallery img {
+  width:140px;
+  margin:10px;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+.gallery img:hover {
+  transform:scale(1.1);
+}
+
+/* Proposal */
+.proposal { padding:40px 0; }
+
+button {
+  padding:12px 25px;
+  margin:15px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.yes {
+  background:white;
+  color:#ff4e88;
+}
+
+.no {
+  background:black;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="tsparticles"></div>
+
+<audio id="bgMusic" loop>
+  <source src="banana.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Envelope -->
+<div class="envelope-wrapper">
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="letter">
+      <p>Click Me ❤️</p>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div id="mainContent" class="hidden">
+
+<h1 class="star-name">ammu ✨</h1>
+
+<section class="timeline">
+<h2>Our Story :> 💖</h2>
+
+<div class="event">
+<h3>28 August 2022</h3>
+<p>the first time I came to your house. i was super nervous….</p>
+</div>
+
+<div class="event">
+<h3>10 October 2022</h3>
+<p>We became a thing, us. first hug on the very same day too. unforgettable.</p>
+</div>
+
+<div class="event">
+<h3>25 October 2022</h3>
+<p>Our first kiss. time stopped... never wanted to move again.</p>
+</div>
+
+</section>
+
+<section class="gallery">
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+<img src="photo5.jpeg">
+</section>
+
+<section class="proposal">
+<h1>Will You Be My Valentine? 💘</h1>
+<button class="yes" onclick="celebrate()">YES ❤️</button>
+<button class="no" id="noBtn">NO</button>
+</section>
+
+</div>
+
+<script>
+// Heart Particles
+tsParticles.load("tsparticles", {
+  particles: {
+    number:{ value:60 },
+    shape:{
+      type:"char",
+      character:{
+        value:"❤",
+        font:"Verdana"
+      }
+    },
+    size:{ value:14 },
+    move:{ enable:true, speed:1.2 }
+  }
+});
+
+// Open Envelope
+function openLetter(){
+  document.querySelector(".flap").style.transform="rotateX(180deg)";
+  document.getElementById("bgMusic").play();
+  document.querySelector(".envelope-wrapper").style.display="none";
+  document.getElementById("mainContent").classList.remove("hidden");
+}
+
+// Moving NO button
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.top=Math.random()*window.innerHeight+"px";
+  noBtn.style.left=Math.random()*window.innerWidth+"px";
+});
+
+// Celebrate
+function celebrate(){
+
+  let duration=5*1000;
+  let end=Date.now()+duration;
+
+  (function frame(){
+    confetti({
+      particleCount:5,
+      spread:70,
+      origin:{ x:Math.random(), y:Math.random()-0.2 }
+    });
+    if(Date.now()<end){
+      requestAnimationFrame(frame);
+    }
+  })();
+
+  setTimeout(()=>{
+    document.body.innerHTML=`
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:#0a0f1f;
+        color:white;
+        text-align:center;
+        padding:20px;">
+        <h1 style="font-size:3rem;">MWUAHHHHHHHHHHHHHHHHHHH ❤️</h1>
+        <p style="font-size:1.4rem; max-width:600px;">
+        <br>
+        <br><br>
+        Happy Valentine’s Day ammuuuuuuuu :D 💘
+        </p>
+      </div>
+    `;
+  },4000);
+}
+</script>
+
+</body>
+</html>
